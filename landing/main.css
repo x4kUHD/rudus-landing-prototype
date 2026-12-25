@@ -1,0 +1,72 @@
+/* Five ways of presenting the recording, each over a black and white job site in dithered cells. */
+.next { position: relative; padding: clamp(170px, 34svh, 380px) clamp(8px, 2.9vw, 64px) 120px }
+/* Section grid: six faint columns, a full-width rule where each section starts, and a brighter tick where they cross.
+   The lines are white and a mask sets their strength. As the page scrolls, light runs out of the water and down
+   the two outer lines; the lines between them stay at --mid.
+   --y is how far down this section it has come and --hit how strongly it lights the rule (both from main.js). */
+.v { --cols: 6; --dim: .055; --lit: .14; --peak: .48; --mid: .05; --lead: 0px; --y: -9999px; --hit: 0; --step: calc((100% - 1px) / var(--cols)); --at: calc(var(--y) + var(--lead));
+  position: relative; max-width: 1376px; margin: 0 auto; padding: clamp(56px, 6vw, 88px) clamp(12px, 1.7vw, 24px) clamp(72px, 12svh, 128px); scroll-margin-top: var(--bar) }
+.v1 { --lead: 22svh }  /* the first columns start up in the water */
+.v::before { content: ""; position: absolute; inset: calc(-1 * var(--lead)) 0 0; pointer-events: none;
+  background: linear-gradient(90deg, #fff 1px, transparent 1px) 0 0 / var(--step) 100% repeat-x;
+  mask: linear-gradient(rgb(0 0 0 / .42), rgb(0 0 0 / .42)) 0 var(--lead) / 100% 7px no-repeat,
+    linear-gradient(transparent, rgb(0 0 0 / var(--mid)) calc(var(--lead) + 1px)) 1px 0 / calc(100% - 2px) 100% no-repeat,
+    linear-gradient(rgb(0 0 0 / var(--lit)) calc(var(--at) - 75svh), rgb(0 0 0 / var(--peak)) var(--at), rgb(0 0 0 / var(--dim)) calc(var(--at) + 110px)),
+    linear-gradient(90deg, #000 1px, transparent 1px calc(100% - 1px), #000 calc(100% - 1px)),
+    linear-gradient(transparent, #000 calc(var(--lead) + 1px));
+  mask-composite: add, add, intersect, intersect }
+.v::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); border-top: 1px solid rgb(255 255 255 / calc(.11 + .28 * var(--hit))); pointer-events: none }
+.v:last-child::after { border-bottom: 1px solid rgb(255 255 255 / .11) }
+.v > * { position: relative; z-index: 1 }
+/* Water leaving the surface (characters, drawn by main.js) and the streaks it becomes on the outer lines. */
+.drain { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none }
+.run { position: absolute; width: 1px; pointer-events: none; background: linear-gradient(transparent 35%, rgb(255 255 255 / .26)) 0 0 / 1px 260px;
+  mask: linear-gradient(#000 calc(100% - 160px), transparent); animation: run 3.2s linear infinite }
+@keyframes run { to { background-position-y: 260px } }
+.v h2, .v p, .v li, .v figcaption b, .chrome span { font-family: Geist, sans-serif; font-weight: 400 }
+.head { margin-bottom: clamp(32px, 4vw, 56px); text-shadow: 0 0 3px #131211, 0 0 6px #131211, 0 0 10px #131211, 0 0 14px #131211 }  /* keeps the grid lines off the words */
+.head h2 { font-size: clamp(30px, 3.1vw, 46px); line-height: 1.1; font-weight: 500; letter-spacing: -.03em }
+.head p { max-width: 34em; margin-top: 16px; color: var(--mute); font-size: clamp(16px, 1.3vw, 20px); line-height: 1.55; text-wrap: pretty }
+.stage { position: relative; overflow: hidden; aspect-ratio: 8 / 5; background: #0c0b0b }
+.art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.card { position: relative; z-index: 1 }
+.v video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #fff }
+
+/* 01: white card in the middle of the picture */
+.v1 .card { position: absolute; left: 20%; top: 27%; width: 60%; padding: 12px; background: #fff }
+
+/* 02: excavator on the left, recording running off the right edge */
+.v2 .card { position: absolute; right: 0; top: 22%; width: 50%; border: 1px solid #fff; border-right: 0 }
+/* 03: app window standing on the bottom edge */
+.v3 .stage { border: 1px solid var(--line); border-radius: clamp(14px, 2vw, 28px) }
+.v3 .card { position: absolute; left: 15%; bottom: 0; width: 70%; overflow: hidden; border: 1px solid #3a3937; border-bottom: 0; border-radius: 14px 14px 0 0; background: #1a1918; box-shadow: 0 30px 80px rgb(0 0 0 / .7) }
+.chrome { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px }
+.chrome i { width: 11px; height: 11px; border-radius: 50%; background: #4a4845 }
+.chrome span { margin-left: 14px; color: var(--mute); font-size: 13px }
+
+/* 04: a result panel with the element types listed under the recording */
+.v4 .card { position: absolute; left: 5%; top: 23%; width: 56%; padding: clamp(12px, 1.6vw, 24px); background: #fff; color: #131211 }
+.v4 video { border: 1px solid #e3e1db }
+.v4 ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; padding: 0; list-style: none }
+.v4 li { padding: 12px 14px; background: #f2f1ec; font-size: 15px }
+
+/* 05: a drawing sheet with a title block, laid on the site */
+.v5 .card { position: absolute; left: 15%; top: 15%; width: 65%; margin: 0; padding: 12px; background: #131211; border: 1px solid #fff; outline: 1px solid #fff; outline-offset: 6px }
+.v5 video { border: 1px solid #fff }
+.v5 figcaption { display: grid; grid-template-columns: 1fr 1.5fr auto; align-items: stretch; margin-top: 12px; border: 1px solid #fff }
+.v5 figcaption > * { padding: 12px 16px }
+.v5 figcaption > * + * { border-left: 1px solid #fff }
+.v5 figcaption p { color: var(--mute); font-size: 14px }
+.v5 figcaption b { font-size: 16px }
+.v5 figcaption span { font: 12px/1.5 "Geist Mono", monospace; text-transform: uppercase }
+
+/* Phones and small tablets: the card sits in the flow, with the picture showing above and below it. */
+@media (max-width: 900px) {
+  .v { --cols: 2 }
+  .stage { aspect-ratio: auto; padding: 150px 12px 90px }
+  .v .card { position: relative; inset: auto; width: 100% }
+  .v1 .card { padding: 6px } .v2 .card { border-right: 1px solid #fff } .v2 .stage { padding: 12px 12px 300px }
+  .v3 .stage { padding-bottom: 0 }
+  .v4 ul { grid-template-columns: repeat(2, 1fr) }
+  .v5 figcaption { grid-template-columns: 1fr } .v5 figcaption > * + * { border-left: 0; border-top: 1px solid #fff }
+}
